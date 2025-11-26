@@ -1,0 +1,137 @@
+.max-w-6xl.mx-auto
+  .bg-gradient-to-r.from-blue-600.to-blue-800.rounded-2xl.shadow-xl.overflow-hidden.mb-8
+    .px-8.py-8.text-white
+      .flex.flex-col.md:flex-row.items-center.md:items-start.justify-between
+        .flex.items-center.space-x-6.mb-4.md:mb-0
+          .w-20.h-20.bg-white.bg-opacity-20.rounded-full.flex.items-center.justify-center.text-3xl.font-bold.backdrop-blur-sm
+            = @profile_data[:user].email.first.upcase
+          div
+            h1.text-4xl.font-bold.mb-2 My Profile
+            p.text-blue-100.text-lg = @profile_data[:user].email
+            span class="inline-flex items-center px-4 py-2 mt-2 text-sm font-semibold rounded-full #{@profile_data[:user].client? ? 'bg-blue-100 text-blue-800' : 'bg-green-100 text-green-800'}"
+              = @profile_data[:user].role.humanize
+
+  .grid.grid-cols-1.md:grid-cols-3.gap-6.mb-8
+    - if @profile_data[:user].client?
+      .bg-white.rounded-xl.shadow-lg.p-6.border.border-gray-100.hover:shadow-xl.transition
+        .flex.items-center.justify-between
+          div
+            p.text-sm.font-medium.text-gray-500.mb-1 Jobs Posted
+            p.text-3xl.font-bold.text-blue-600 = @profile_data[:stats][:jobs_posted]
+          .w-12.h-12.bg-blue-100.rounded-lg.flex.items-center.justify-center
+            svg.w-6.h-6.text-blue-600 fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+      .bg-white.rounded-xl.shadow-lg.p-6.border.border-gray-100.hover:shadow-xl.transition
+        .flex.items-center.justify-between
+          div
+            p.text-sm.font-medium.text-gray-500.mb-1 Open Jobs
+            p.text-3xl.font-bold.text-green-600 = @profile_data[:stats][:jobs_open]
+          .w-12.h-12.bg-green-100.rounded-lg.flex.items-center.justify-center
+            svg.w-6.h-6.text-green-600 fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+      .bg-white.rounded-xl.shadow-lg.p-6.border.border-gray-100.hover:shadow-xl.transition
+        .flex.items-center.justify-between
+          div
+            p.text-sm.font-medium.text-gray-500.mb-1 Closed Jobs
+            p.text-3xl.font-bold.text-gray-600 = @profile_data[:stats][:jobs_posted] - @profile_data[:stats][:jobs_open]
+          .w-12.h-12.bg-gray-100.rounded-lg.flex.items-center.justify-center
+            svg.w-6.h-6.text-gray-600 fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
+    - else
+      .bg-white.rounded-xl.shadow-lg.p-6.border.border-gray-100.hover:shadow-xl.transition
+        .flex.items-center.justify-between
+          div
+            p.text-sm.font-medium.text-gray-500.mb-1 Applications
+            p.text-3xl.font-bold.text-blue-600 = @profile_data[:stats][:applications_submitted]
+          .w-12.h-12.bg-blue-100.rounded-lg.flex.items-center.justify-center
+            svg.w-6.h-6.text-blue-600 fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+      .bg-white.rounded-xl.shadow-lg.p-6.border.border-gray-100.hover:shadow-xl.transition
+        .flex.items-center.justify-between
+          div
+            p.text-sm.font-medium.text-gray-500.mb-1 Pending
+            p.text-3xl.font-bold.text-yellow-600 = @profile_data[:stats][:applications_pending]
+          .w-12.h-12.bg-yellow-100.rounded-lg.flex.items-center.justify-center
+            svg.w-6.h-6.text-yellow-600 fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+      .bg-white.rounded-xl.shadow-lg.p-6.border.border-gray-100.hover:shadow-xl.transition
+        .flex.items-center.justify-between
+          div
+            p.text-sm.font-medium.text-gray-500.mb-1 Accepted
+            p.text-3xl.font-bold.text-green-600 = @profile_data[:stats][:applications_accepted]
+          .w-12.h-12.bg-green-100.rounded-lg.flex.items-center.justify-center
+            svg.w-6.h-6.text-green-600 fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+
+  - if @profile_data[:user].client?
+    .bg-white.rounded-2xl.shadow-xl.overflow-hidden.border.border-gray-100.mb-6
+      .bg-gradient-to-r.from-blue-50.to-blue-100.px-8.py-4.border-b.border-blue-200
+        .flex.flex-col.md:flex-row.justify-between.items-start.md:items-center
+          h2.text-2xl.font-bold.text-gray-900 My Jobs
+          = link_to new_job_path, class: "mt-4.md:mt-0.inline-flex.items-center.px-4.py-2.bg-blue-600.text-white.font-medium.rounded-lg.shadow-md.hover:bg-blue-700.hover:shadow-lg.transition" do
+            svg.w-5.h-5.mr-2 fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"
+            | Post New Job
+
+      .p-8
+        - if @profile_data[:jobs].any?
+          .space-y-4
+            - @profile_data[:jobs].each do |job|
+              .group.bg-gradient-to-r.from-gray-50.to-white.rounded-xl.p-6.border.border-gray-200.hover:border-blue-300.hover:shadow-md.transition
+                .flex.flex-col.md:flex-row.justify-between.items-start.mb-4
+                  div.flex-1.mb-4.md:mb-0
+                    h3.text-xl.font-bold.text-gray-900.mb-2.group-hover:text-blue-600.transition
+                      = link_to job.title, job_path(job)
+                    p.text-gray-600.text-sm.mb-3 = truncate(job.description, length: 150)
+                    .flex.flex-wrap.items-center.gap-3
+                      - if job.category.present?
+                        span.inline-flex.items-center.px-3.py-1.rounded-full.text-xs.font-medium.bg-blue-50.text-blue-700
+                          = job.category.humanize
+                      - if job.budget.present?
+                        span.inline-flex.items-center.px-3.py-1.rounded-full.text-xs.font-medium.bg-green-50.text-green-700
+                          = "$#{job.budget}"
+                      span.text-xs.text-gray-500 = time_ago_in_words(job.created_at) + " ago"
+                  span class="flex-shrink-0.ml-4.px-3.py-1.text-sm.font-semibold.rounded-full #{job.status == 'open' ? 'bg-green-100 text-green-800' : job.status == 'closed' ? 'bg-red-100 text-red-800' : 'bg-yellow-100 text-yellow-800'}"
+                    = job.status.humanize
+                .flex.items-center.justify-between.pt-4.border-t.border-gray-200
+                  = link_to "View Applications (#{job.applications.count})", job_applications_path(job), class: "text-blue-600 hover:text-blue-800 font-medium text-sm"
+                  = link_to "View Job", job_path(job), class: "text-gray-600 hover:text-gray-900 font-medium text-sm"
+        - else
+          .text-center.py-12
+            svg.mx-auto.h-16.w-16.text-gray-400.mb-4 fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+            p.text-gray-500.mb-4.text-lg You haven't posted any jobs yet.
+            = link_to "Post Your First Job", new_job_path, class: "inline-flex.items-center.px-6.py-3.bg-blue-600.text-white.font-bold.rounded-lg.shadow-md.hover:bg-blue-700.hover:shadow-lg.transition"
+
+  - else
+    .bg-white.rounded-2xl.shadow-xl.overflow-hidden.border.border-gray-100.mb-6
+      .bg-gradient-to-r.from-green-50.to-green-100.px-8.py-4.border-b.border-green-200
+        .flex.flex-col.md:flex-row.justify-between.items-start.md:items-center
+          h2.text-2xl.font-bold.text-gray-900 My Applications
+          = link_to jobs_path, class: "mt-4.md:mt-0.inline-flex.items-center.px-4.py-2.bg-green-600.text-white.font-medium.rounded-lg.shadow-md.hover:bg-green-700.hover:shadow-lg.transition" do
+            svg.w-5.h-5.mr-2 fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+            | Browse Jobs
+
+      .p-8
+        - if @profile_data[:applications].any?
+          .space-y-4
+            - @profile_data[:applications].each do |application|
+              .group.bg-gradient-to-r.from-gray-50.to-white.rounded-xl.p-6.border.border-gray-200.hover:border-green-300.hover:shadow-md.transition
+                .flex.flex-col.md:flex-row.justify-between.items-start.mb-4
+                  div.flex-1.mb-4.md:mb-0
+                    h3.text-xl.font-bold.text-gray-900.mb-2.group-hover:text-green-600.transition
+                      = link_to application.job.title, job_path(application.job)
+                    .bg-gray-50.rounded-lg.p-3.mb-3
+                      p.text-gray-700.text-sm.whitespace-pre-wrap.line-clamp-2 = truncate(application.message, length: 120)
+                    p.text-xs.text-gray-500 = "Applied #{time_ago_in_words(application.created_at)} ago"
+                  span class="flex-shrink-0.ml-4.px-4.py-2.text-sm.font-semibold.rounded-full #{application.status == 'accepted' ? 'bg-green-100 text-green-800' : application.status == 'rejected' ? 'bg-red-100 text-red-800' : 'bg-yellow-100 text-yellow-800'}"
+                    = application.status.humanize
+                .flex.items-center.justify-end.pt-4.border-t.border-gray-200
+                  = link_to "View Details", application_path(application), class: "text-green-600 hover:text-green-800 font-medium text-sm"
+        - else
+          .text-center.py-12
+            svg.mx-auto.h-16.w-16.text-gray-400.mb-4 fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+            p.text-gray-500.mb-4.text-lg You haven't applied to any jobs yet.
+            = link_to "Browse Available Jobs", jobs_path, class: "inline-flex.items-center.px-6.py-3.bg-green-600.text-white.font-bold.rounded-lg.shadow-md.hover:bg-green-700.hover:shadow-lg.transition"

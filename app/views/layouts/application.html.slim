@@ -1,0 +1,78 @@
+doctype html
+html
+  head
+    title
+      = content_for(:title) || "Mini Upwork"
+    meta name="viewport" content="width=device-width,initial-scale=1"
+    meta name="apple-mobile-web-app-capable" content="yes"
+    meta name="application-name" content="Mini Upwork"
+    meta name="mobile-web-app-capable" content="yes"
+    = csrf_meta_tags
+    = csp_meta_tag
+    = yield :head
+    link rel="icon" href="/icon.png" type="image/png"
+    link rel="icon" href="/icon.svg" type="image/svg+xml"
+    link rel="apple-touch-icon" href="/icon.png"
+    = stylesheet_link_tag :app, "data-turbo-track": "reload"
+    = javascript_importmap_tags
+
+  body.bg-gray-50.min-h-screen
+    nav.bg-white.shadow-lg.sticky.top-0.z-50.border-b.border-gray-200
+      .max-w-7xl.mx-auto.px-4.sm:px-6.lg:px-8
+        .flex.justify-between.items-center.h-16
+          .flex.items-center
+            = link_to root_path, class: "flex items-center space-x-2 group" do
+              .w-8.h-8.bg-gradient-to-br.from-blue-600.to-blue-800.rounded-lg.flex.items-center.justify-center.shadow-lg.group-hover:shadow-xl.transition
+                span.text-white.font-bold.text-lg M
+              span.text-2xl.font-bold.bg-gradient-to-r.from-blue-600.to-blue-800.bg-clip-text.text-transparent Mini Upwork
+
+          .hidden.md:flex.items-center.space-x-1
+            - if user_signed_in?
+              = link_to jobs_path, class: "px-4 py-2 text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition" do
+                | Browse Jobs
+              - if current_user.client?
+                = link_to new_job_path, class: "px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-md hover:shadow-lg transition" do
+                  | Post Job
+              .relative data-controller="dropdown"
+                button.flex.items-center.space-x-2.px-4.py-2.text-sm.font-medium.text-gray-700.hover:text-blue-600.hover:bg-blue-50.rounded-lg.transition type="button" data-action="click->dropdown#toggle"
+                  span = current_user.email
+                  svg.w-4.h-4 fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"
+                .absolute.right-0.mt-1.w-48.bg-white.rounded-lg.shadow-xl.border.border-gray-200.hidden.z-50 data-dropdown-target="menu"
+                  = link_to profile_path, class: "block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-t-lg transition whitespace-nowrap" do
+                    | Profile
+                  = link_to destroy_user_session_path, data: { turbo_method: :delete }, class: "block px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-b-lg transition whitespace-nowrap" do
+                    | Logout
+            - else
+              = link_to new_user_session_path, class: "px-4 py-2 text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition" do
+                | Sign In
+              = link_to new_user_registration_path, class: "px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-md hover:shadow-lg transition" do
+                | Sign Up
+
+          .md:hidden
+            button.p-2.rounded-lg.text-gray-600.hover:bg-gray-100 type="button"
+              svg.w-6.h-6 fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"
+
+    - if notice
+      .max-w-7xl.mx-auto.px-4.sm:px-6.lg:px-8.mt-4
+        .bg-green-50.border-l-4.border-green-400.p-4.rounded-r-lg.shadow-sm
+          .flex.items-center
+            .flex-shrink-0
+              svg.w-5.h-5.text-green-400 fill="currentColor" viewBox="0 0 20 20"
+                path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"
+            .ml-3
+              p.text-sm.font-medium.text-green-800 = notice
+
+    - if alert
+      .max-w-7xl.mx-auto.px-4.sm:px-6.lg:px-8.mt-4
+        .bg-red-50.border-l-4.border-red-400.p-4.rounded-r-lg.shadow-sm
+          .flex.items-center
+            .flex-shrink-0
+              svg.w-5.h-5.text-red-400 fill="currentColor" viewBox="0 0 20 20"
+                path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"
+            .ml-3
+              p.text-sm.font-medium.text-red-800 = alert
+
+    main.max-w-7xl.mx-auto.px-4.sm:px-6.lg:px-8.py-8
+      = yield

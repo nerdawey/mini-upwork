@@ -1,0 +1,95 @@
+.max-w-5xl.mx-auto
+  .mb-12.bg-gradient-to-r.from-blue-600.to-blue-800.rounded-3xl.shadow-2xl.overflow-hidden
+    .px-8.py-16.text-center.text-white
+      h1.text-5xl.md:text-6xl.font-bold.mb-4 Welcome to Mini Upwork
+      p.text-xl.md:text-2xl.text-blue-100.mb-8 A simplified freelance platform where clients post jobs and freelancers apply
+      - unless user_signed_in?
+        .flex.flex-col.sm:flex-row.justify-center.items-center.space-y-4.sm:space-y-0.sm:space-x-4
+          = link_to new_user_registration_path, class: "px-8.py-4.bg-white.text-blue-600.font-bold.rounded-lg.shadow-lg.hover:shadow-xl.transition.hover:scale-105.inline-flex.items-center" do
+            svg.w-5.h-5.mr-2 fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"
+            | Get Started
+          = link_to new_user_session_path, class: "px-8.py-4.bg-blue-500.bg-opacity-20.text-white.font-bold.rounded-lg.shadow-lg.hover:bg-opacity-30.transition.border.border-white.border-opacity-30" do
+            | Sign In
+
+  - if user_signed_in?
+    .grid.grid-cols-1.md:grid-cols-2.gap-6.mb-8
+      .bg-white.rounded-2xl.shadow-xl.p-8.border.border-gray-100
+        .flex.items-center.space-x-4.mb-6
+          .w-16.h-16.bg-gradient-to-br.from-blue-400.to-blue-600.rounded-full.flex.items-center.justify-center.text-white.font-bold.text-2xl
+            = current_user.email.first.upcase
+          div
+            h2.text-2xl.font-bold.text-gray-900 Hello, #{current_user.email.split('@').first}!
+            p.text-gray-600
+              - if current_user.client?
+                | You are registered as a Client
+              - else
+                | You are registered as a Freelancer
+
+        - if current_user.client?
+          p.text-gray-700.mb-6 You can post jobs and view applications from talented freelancers.
+          .space-y-3
+            = link_to new_job_path, class: "w-full.flex.items-center.justify-center.px-6.py-3.bg-blue-600.text-white.font-bold.rounded-lg.shadow-md.hover:bg-blue-700.hover:shadow-lg.transition" do
+              svg.w-5.h-5.mr-2 fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"
+              | Post a Job
+            = link_to jobs_path, class: "w-full.flex.items-center.justify-center.px-6.py-3.bg-gray-100.text-gray-700.font-medium.rounded-lg.hover:bg-gray-200.transition" do
+              svg.w-5.h-5.mr-2 fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+              | Browse All Jobs
+        - else
+          p.text-gray-700.mb-6 Browse available jobs and apply to find your next opportunity.
+          .space-y-3
+            = link_to jobs_path, class: "w-full.flex.items-center.justify-center.px-6.py-3.bg-green-600.text-white.font-bold.rounded-lg.shadow-md.hover:bg-green-700.hover:shadow-lg.transition" do
+              svg.w-5.h-5.mr-2 fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+              | Browse Jobs
+            = link_to applications_path, class: "w-full.flex.items-center.justify-center.px-6.py-3.bg-gray-100.text-gray-700.font-medium.rounded-lg.hover:bg-gray-200.transition" do
+              svg.w-5.h-5.mr-2 fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+              | My Applications
+
+      .bg-gradient-to-br.from-purple-50.to-blue-50.rounded-2xl.shadow-xl.p-8.border.border-purple-100
+        h3.text-xl.font-bold.text-gray-900.mb-6 Quick Stats
+        .space-y-4
+          - if current_user.client?
+            .flex.items-center.justify-between.p-4.bg-white.rounded-lg.shadow-sm
+              .flex.items-center.space-x-3
+                .w-10.h-10.bg-blue-100.rounded-lg.flex.items-center.justify-center
+                  svg.w-5.h-5.text-blue-600 fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                div
+                  p.text-sm.text-gray-600 Jobs Posted
+                  p.text-2xl.font-bold.text-gray-900 = current_user.jobs.count
+          - else
+            .flex.items-center.justify-between.p-4.bg-white.rounded-lg.shadow-sm
+              .flex.items-center.space-x-3
+                .w-10.h-10.bg-green-100.rounded-lg.flex.items-center.justify-center
+                  svg.w-5.h-5.text-green-600 fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                div
+                  p.text-sm.text-gray-600 Applications
+                  p.text-2xl.font-bold.text-gray-900 = current_user.applications.count
+
+  - else
+    .grid.grid-cols-1.md:grid-cols-3.gap-6.mb-8
+      .bg-white.rounded-xl.shadow-lg.p-6.border.border-gray-100.text-center
+        .w-16.h-16.bg-blue-100.rounded-full.flex.items-center.justify-center.mx-auto.mb-4
+          svg.w-8.h-8.text-blue-600 fill="none" stroke="currentColor" viewBox="0 0 24 24"
+            path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+        h3.text-xl.font-bold.text-gray-900.mb-2 For Clients
+        p.text-gray-600 Post jobs and find talented freelancers to help with your projects.
+
+      .bg-white.rounded-xl.shadow-lg.p-6.border.border-gray-100.text-center
+        .w-16.h-16.bg-green-100.rounded-full.flex.items-center.justify-center.mx-auto.mb-4
+          svg.w-8.h-8.text-green-600 fill="none" stroke="currentColor" viewBox="0 0 24 24"
+            path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+        h3.text-xl.font-bold.text-gray-900.mb-2 For Freelancers
+        p.text-gray-600 Browse available jobs and apply to opportunities that match your skills.
+
+      .bg-white.rounded-xl.shadow-lg.p-6.border.border-gray-100.text-center
+        .w-16.h-16.bg-purple-100.rounded-full.flex.items-center.justify-center.mx-auto.mb-4
+          svg.w-8.h-8.text-purple-600 fill="none" stroke="currentColor" viewBox="0 0 24 24"
+            path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"
+        h3.text-xl.font-bold.text-gray-900.mb-2 Fast & Simple
+        p.text-gray-600 Get started in minutes. No complicated setup, just post and apply.

@@ -1,0 +1,88 @@
+.max-w-5xl.mx-auto
+  nav.mb-6 aria-label="Breadcrumb"
+    ol.flex.items-center.space-x-2.text-sm.text-gray-500
+      li
+        = link_to "Jobs", jobs_path, class: "hover:text-blue-600"
+      li
+        svg.w-4.h-4 fill="currentColor" viewBox="0 0 20 20"
+          path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"
+      li.text-gray-900.font-medium = truncate(@job.title, length: 40)
+
+  .bg-white.rounded-2xl.shadow-xl.overflow-hidden.border.border-gray-100
+    .bg-gradient-to-r.from-blue-600.to-blue-800.px-8.py-6
+      .flex.flex-col.md:flex-row.justify-between.items-start.md:items-center
+        div.flex-1.mb-4.md:mb-0
+          h1.text-3xl.md:text-4xl.font-bold.text-white.mb-3 = @job.title
+          .flex.flex-wrap.items-center.gap-3
+            span class="px-3 py-1 text-sm font-semibold rounded-full #{@job.status == 'open' ? 'bg-green-100 text-green-800' : @job.status == 'closed' ? 'bg-red-100 text-red-800' : 'bg-yellow-100 text-yellow-800'}"
+              = @job.status.humanize
+            - if @job.category.present?
+              span.px-3.py-1.text-sm.font-medium.bg-purple-500.text-white.rounded-full.shadow-md
+                = @job.category.humanize
+        - if user_signed_in? && policy(@job).update?
+          .flex.space-x-2
+            = link_to edit_job_path(@job), class: "px-4 py-2 bg-white text-blue-600 font-medium rounded-lg hover:bg-blue-50 transition shadow-md" do
+              svg.w-5.h-5.inline.mr-1 fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+              | Edit
+            = link_to job_path(@job), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "px-4 py-2 bg-red-600 text-white font-medium rounded-lg hover:bg-red-700 transition shadow-md" do
+              svg.w-5.h-5.inline.mr-1 fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+              | Delete
+
+    .p-8
+      .mb-8
+        h2.text-2xl.font-bold.text-gray-900.mb-4 Description
+        .prose.max-w-none
+          p.text-gray-700.whitespace-pre-wrap.leading-relaxed = @job.description
+
+      .grid.grid-cols-1.md:grid-cols-2.gap-6.mb-8
+        - if @job.budget.present?
+          .bg-gradient-to-br.from-green-50.to-green-100.rounded-xl.p-6.border.border-green-200
+            .flex.items-center.space-x-3
+              .flex-shrink-0
+                .w-12.h-12.bg-green-500.rounded-lg.flex.items-center.justify-center
+                  svg.w-6.h-6.text-white fill="currentColor" viewBox="0 0 20 20"
+                    path d="M8.433 7.418c.155-.103.346-.196.567-.267v1.698a2.305 2.305 0 01-.567-.267C8.07 8.34 8 8.114 8 8c0-.114.07-.34.433-.582zM11 12.849v-1.698c.22.071.412.164.567.267.364.243.433.468.433.582 0 .114-.07.34-.433.582a2.305 2.305 0 01-.567.267z"
+                    path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-13a1 1 0 10-2 0v.092a4.535 4.535 0 00-1.676.662C6.602 6.234 6 7.009 6 8c0 .99.602 1.765 1.324 2.246.48.32 1.054.545 1.676.662v1.941c-.391-.127-.68-.317-.843-.504a1 1 0 10-1.51 1.31c.562.649 1.413 1.076 2.353 1.253V15a1 1 0 102 0v-.092a4.535 4.535 0 001.676-.662C13.398 13.766 14 12.991 14 12c0-.99-.602-1.765-1.324-2.246A4.535 4.535 0 0011 9.092V7.151c.391.127.68.317.843.504a1 1 0 101.511-1.31c-.563-.649-1.413-1.076-2.354-1.253V5z" clip-rule="evenodd"
+              div
+                p.text-sm.font-medium.text-green-600 Budget
+                p.text-2xl.font-bold.text-green-900 = "$#{@job.budget}"
+
+        .bg-gradient-to-br.from-blue-50.to-blue-100.rounded-xl.p-6.border.border-blue-200
+          .flex.items-center.space-x-3
+            .flex-shrink-0
+              .w-12.h-12.bg-blue-500.rounded-lg.flex.items-center.justify-center
+                svg.w-6.h-6.text-white fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                  path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+            div
+              p.text-sm.font-medium.text-blue-600 Posted
+              p.text-lg.font-semibold.text-blue-900 = time_ago_in_words(@job.created_at) + " ago"
+
+      .border-t.border-gray-200.pt-6
+        .flex.items-center.space-x-4
+          .flex-shrink-0
+            .w-16.h-16.bg-gradient-to-br.from-gray-400.to-gray-600.rounded-full.flex.items-center.justify-center.text-white.font-bold.text-xl
+              = @job.user.email.first.upcase
+          div
+            p.text-sm.font-medium.text-gray-500 Posted by
+            p.text-lg.font-semibold.text-gray-900 = @job.user.email
+
+      - if user_signed_in?
+        .mt-8.border-t.border-gray-200.pt-6
+          - if current_user.freelancer?
+            .bg-gradient-to-r.from-green-50.to-green-100.rounded-xl.p-6.border.border-green-200
+              h3.text-xl.font-bold.text-gray-900.mb-2 Interested in this job?
+              p.text-gray-600.mb-4 Apply now and let the client know why you're the perfect fit.
+              = link_to new_job_application_path(@job), class: "inline-flex items-center px-6 py-3 bg-green-600 text-white font-bold rounded-lg shadow-lg hover:bg-green-700 hover:shadow-xl transition transform hover:scale-105" do
+                svg.w-5.h-5.mr-2 fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                  path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                | Apply Now
+          - elsif current_user.client? && current_user == @job.user
+            .bg-gradient-to-r.from-blue-50.to-blue-100.rounded-xl.p-6.border.border-blue-200
+              h3.text-xl.font-bold.text-gray-900.mb-2 View Applications
+              p.text-gray-600.mb-4 You have #{pluralize(@job.applications.count, 'application')} for this job.
+              = link_to job_applications_path(@job), class: "inline-flex items-center px-6 py-3 bg-blue-600 text-white font-bold rounded-lg shadow-lg hover:bg-blue-700 hover:shadow-xl transition transform hover:scale-105" do
+                svg.w-5.h-5.mr-2 fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                  path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+                | View Applications (#{@job.applications.count})
