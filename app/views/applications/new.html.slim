@@ -13,9 +13,10 @@
               = @job.category.humanize
           - if @job.budget.present?
             span.inline-flex.items-center.px-3.py-1.rounded-full.text-xs.font-medium.bg-green-200.text-green-800
-              = "$#{@job.budget}"
+              span.mr-0.5 $
+              = number_with_precision(@job.budget, precision: 2)
 
-      = form_with model: [@job, @application], local: true, class: "space-y-6" do |f|
+      = form_with model: [@job, @application], local: true, multipart: true, class: "space-y-6" do |f|
         - if @application.errors.any?
           .bg-red-50.border-l-4.border-red-400.p-4.rounded-r-lg.mb-6
             .flex.items-center
@@ -32,8 +33,16 @@
 
         div
           = f.label :message, "Cover Letter / Message", class: "block text-sm font-semibold text-gray-700 mb-2"
-          p.text-xs.text-gray-500.mb-2 Tell the client why you're the perfect fit for this job. Highlight your relevant experience and skills.
-          = f.text_area :message, rows: 10, placeholder: "Hi! I'm excited to apply for this position. I have [X years] of experience in...", class: "w-full.px-4.py-3.border.border-gray-300.rounded-lg.focus:ring-2.focus:ring-green-500.focus:border-green-500.transition", required: true
+          p.text-xs.text-gray-500.mb-3 Tell the client why you're the perfect fit for this job. Highlight your relevant experience and skills.
+          = f.text_area :message, rows: 12, placeholder: "Hi! I'm excited to apply for this position. I have [X years] of experience in...", class: "w-full px-5 py-4 border-2 border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-green-500 transition text-gray-900 placeholder-gray-400 leading-relaxed resize-y bg-white shadow-sm hover:border-gray-400", required: true
+
+        div
+          = f.label :cv, "CV / Resume", class: "block text-sm font-semibold text-gray-700 mb-2"
+          p.text-xs.text-gray-500.mb-3 Upload your CV or resume (PDF or Word document, max 10MB)
+          .relative
+            = f.file_field :cv, accept: "application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document", class: "w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-green-500 transition bg-white shadow-sm hover:border-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-green-50 file:text-green-700 hover:file:bg-green-100 cursor-pointer"
+          - if @application.errors[:cv].any?
+            p.text-sm.text-red-600.mt-2 = @application.errors[:cv].first
 
         .flex.items-center.justify-end.space-x-4.pt-6.border-t.border-gray-200
           = link_to "Cancel", job_path(@job), class: "px-6.py-3.border.border-gray-300.text-gray-700.font-medium.rounded-lg.hover:bg-gray-50.transition"

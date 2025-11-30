@@ -89,7 +89,8 @@
                           = job.category.humanize
                       - if job.budget.present?
                         span.inline-flex.items-center.px-3.py-1.rounded-full.text-xs.font-medium.bg-green-50.text-green-700
-                          = "$#{job.budget}"
+                          span.mr-0.5 $
+                          = number_with_precision(job.budget, precision: 2)
                       span.text-xs.text-gray-500 = time_ago_in_words(job.created_at) + " ago"
                   span class="flex-shrink-0.ml-4.px-3.py-1.text-sm.font-semibold.rounded-full #{job.status == 'open' ? 'bg-green-100 text-green-800' : job.status == 'closed' ? 'bg-red-100 text-red-800' : 'bg-yellow-100 text-yellow-800'}"
                     = job.status.humanize

@@ -11,6 +11,10 @@ class ApplicationController < ActionController::Base
 
   def user_not_authorized
     flash[:alert] = "You are not authorized to perform this action."
-    redirect_to(request.referer || root_path)
+    if request.referer.present? && request.referer != request.url
+      redirect_to(request.referer)
+    else
+      redirect_to(root_path)
+    end
   end
 end

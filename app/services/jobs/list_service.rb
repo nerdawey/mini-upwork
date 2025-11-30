@@ -7,7 +7,7 @@ class Jobs::ListService < BaseService
 
   def initialize(user = nil, filters = {})
     @user = user
-    @filters = filters
+    @filters = filters.is_a?(Hash) ? filters : filters.to_h
   end
 
   def call
@@ -20,6 +20,8 @@ class Jobs::ListService < BaseService
 
   def apply_filters(scope)
     @filters.reduce(scope) do |current_scope, (key, value)|
+      next current_scope if value.blank?
+      
       strategy = FILTER_STRATEGIES[key.to_sym]
       next current_scope unless strategy
 

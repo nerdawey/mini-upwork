@@ -1,10 +1,45 @@
-/*
- * This is a manifest file that'll be compiled into application.css.
- *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
- */
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 0.5rem center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+  padding-right: 2.5rem;
+}
+
+select:focus {
+  outline: none;
+}
+
+select option {
+  padding: 0.75rem 1rem;
+  background-color: white;
+  color: #111827;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  min-height: 2.5rem;
+  display: flex;
+  align-items: center;
+}
+
+select option:hover,
+select option:focus {
+  background-color: #f3f4f6;
+  color: #111827;
+}
+
+select option:checked,
+select option[selected] {
+  background-color: #3b82f6;
+  color: white;
+  font-weight: 500;
+}
+
+select option:first-child {
+  color: #6b7280;
+  font-style: italic;
+}
+
+select option:not(:first-child) {
+  color: #111827;
+}

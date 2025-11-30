@@ -4,7 +4,7 @@ class JobPolicy < ApplicationPolicy
   end
 
   def show?
-    true
+    record.present?
   end
 
   def create?

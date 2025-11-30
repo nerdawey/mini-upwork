@@ -10,17 +10,17 @@ class ApplicationsController < ApplicationController
   end
 
   def show
-    authorize @application
+    authorize @application, policy_class: JobApplicationPolicy
   end
 
   def new
-    @application = @job.applications.build
-    authorize @application
+    @application = @job.applications.build(user: current_user)
+    authorize @application, policy_class: JobApplicationPolicy
   end
 
   def create
     @application = @job.applications.build(application_params)
-    authorize @application
+    authorize @application, policy_class: JobApplicationPolicy
 
     result = Applications::CreateService.new(current_user, @job, application_params).call
 
@@ -34,7 +34,7 @@ class ApplicationsController < ApplicationController
 
   def update
     @application = Application.find(params[:id])
-    authorize @application
+    authorize @application, policy_class: JobApplicationPolicy
 
     status = params[:application]&.dig(:status) || params[:status]
     result = Applications::UpdateStatusService.new(@application, status).call
@@ -65,6 +65,6 @@ class ApplicationsController < ApplicationController
   end
 
   def application_params
-    params.require(:application).permit(:message)
+    params.require(:application).permit(:message, :cv)
   end
 end
