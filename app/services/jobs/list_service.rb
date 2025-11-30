@@ -21,7 +21,7 @@ class Jobs::ListService < BaseService
   def apply_filters(scope)
     @filters.reduce(scope) do |current_scope, (key, value)|
       next current_scope if value.blank?
-      
+
       strategy = FILTER_STRATEGIES[key.to_sym]
       next current_scope unless strategy
 

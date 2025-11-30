@@ -3,21 +3,33 @@ puts "Seeding database..."
 client1 = User.find_or_create_by!(email: "client@example.com") do |user|
   user.password = "password123"
   user.role = "client"
+  user.name = "John Smith"
+  user.phone = "+1 (555) 123-4567"
+  user.country = "United States"
 end
 
 client2 = User.find_or_create_by!(email: "employer@example.com") do |user|
   user.password = "password123"
   user.role = "client"
+  user.name = "Sarah Johnson"
+  user.phone = "+1 (555) 987-6543"
+  user.country = "United States"
 end
 
 freelancer1 = User.find_or_create_by!(email: "freelancer@example.com") do |user|
   user.password = "password123"
   user.role = "freelancer"
+  user.name = "Michael Chen"
+  user.phone = "+44 20 7946 0958"
+  user.country = "United Kingdom"
 end
 
 freelancer2 = User.find_or_create_by!(email: "developer@example.com") do |user|
   user.password = "password123"
   user.role = "freelancer"
+  user.name = "Emma Rodriguez"
+  user.phone = "+1 (555) 456-7890"
+  user.country = "Canada"
 end
 
 if Job.count == 0

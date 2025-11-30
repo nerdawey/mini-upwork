@@ -15,4 +15,3 @@ class Jobs::Filters::BaseFilter
     @scope
   end
 end
-

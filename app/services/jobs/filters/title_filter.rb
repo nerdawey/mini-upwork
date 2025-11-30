@@ -5,4 +5,3 @@ class Jobs::Filters::TitleFilter < Jobs::Filters::BaseFilter
     @scope.where("title LIKE ?", "%#{@value}%")
   end
 end
-

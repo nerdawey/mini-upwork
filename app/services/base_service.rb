@@ -40,9 +40,8 @@ class ServiceResult
 
   def data
     instance_variables.each_with_object({}) do |var, hash|
-      key = var.to_s.delete('@').to_sym
-      hash[key] = instance_variable_get(var) unless [:success, :errors].include?(key)
+      key = var.to_s.delete("@").to_sym
+      hash[key] = instance_variable_get(var) unless [ :success, :errors ].include?(key)
     end
   end
 end
-

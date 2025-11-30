@@ -1,7 +1,7 @@
 class ApplicationsController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_job, only: [:new, :create]
-  before_action :set_application, only: [:show]
+  before_action :set_job, only: [ :new, :create ]
+  before_action :set_application, only: [ :show ]
 
   def index
     @job = Job.find(params[:job_id]) if params[:job_id].present?

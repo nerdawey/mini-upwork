@@ -5,4 +5,3 @@ class Jobs::Filters::CategoryFilter < Jobs::Filters::BaseFilter
     @scope.where(category: @value)
   end
 end
-

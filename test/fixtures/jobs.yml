@@ -1,17 +1,23 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+web_dev_job:
+  title: Web Development Project
+  description: Need a full-stack developer for a web application
+  category: Web Development
+  budget: 5000.00
+  status: open
+  user: client_one
 
-one:
-  title: MyString
-  description: MyText
-  category: MyString
-  budget: 9.99
-  status: MyString
-  user: one
+design_job:
+  title: UI/UX Design Needed
+  description: Looking for a designer to create modern UI designs
+  category: Design
+  budget: 2000.00
+  status: open
+  user: client_one
 
-two:
-  title: MyString
-  description: MyText
-  category: MyString
-  budget: 9.99
-  status: MyString
-  user: two
+closed_job:
+  title: Completed Project
+  description: This job has been completed
+  category: Web Development
+  budget: 3000.00
+  status: closed
+  user: client_two

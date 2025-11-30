@@ -1,13 +1,17 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+pending_application:
+  job: web_dev_job
+  user: freelancer_one
+  message: I have 5 years of experience in web development
+  status: pending
 
-one:
-  job: one
-  user: one
-  message: MyText
-  status: MyString
+accepted_application:
+  job: design_job
+  user: freelancer_one
+  message: I specialize in modern UI/UX design
+  status: accepted
 
-two:
-  job: two
-  user: two
-  message: MyText
-  status: MyString
+rejected_application:
+  job: web_dev_job
+  user: freelancer_two
+  message: I can help with this project
+  status: rejected

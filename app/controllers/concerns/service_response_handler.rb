@@ -22,4 +22,3 @@ module ServiceResponseHandler
     controller_name.singularize
   end
 end
-

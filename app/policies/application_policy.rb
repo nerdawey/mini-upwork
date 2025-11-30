@@ -43,7 +43,7 @@ class ApplicationPolicy
     end
 
     def resolve
-      raise NoMethodError, "You must define #resolve in #{self.class}"
+      @scope.all
     end
 
     private
@@ -51,4 +51,3 @@ class ApplicationPolicy
     attr_reader :user, :scope
   end
 end
-

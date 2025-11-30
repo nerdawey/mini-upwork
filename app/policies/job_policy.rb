@@ -33,4 +33,3 @@ class JobPolicy < ApplicationPolicy
     end
   end
 end
-

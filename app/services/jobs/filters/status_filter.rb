@@ -5,4 +5,3 @@ class Jobs::Filters::StatusFilter < Jobs::Filters::BaseFilter
     @scope.where(status: @value)
   end
 end
-

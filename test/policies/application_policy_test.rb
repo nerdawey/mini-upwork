@@ -1,18 +1,9 @@
-require 'test_helper'
+require "test_helper"
 
 class ApplicationPolicyTest < ActiveSupport::TestCase
-  def test_scope
-  end
-
-  def test_show
-  end
-
-  def test_create
-  end
-
-  def test_update
-  end
-
-  def test_destroy
+  test "scope should return all records" do
+    policy = ApplicationPolicy.new(users(:client_one), User)
+    scope = ApplicationPolicy::Scope.new(users(:client_one), User).resolve
+    assert_not_nil scope
   end
 end

@@ -1,8 +1,8 @@
 class JobsController < ApplicationController
   include ServiceResponseHandler
 
-  before_action :authenticate_user!, except: [:index, :show]
-  before_action :set_job, only: [:show, :edit, :update, :destroy]
+  before_action :authenticate_user!, except: [ :index, :show ]
+  before_action :set_job, only: [ :show, :edit, :update, :destroy ]
 
   def index
     result = Jobs::ListService.new(current_user, filter_params).call
